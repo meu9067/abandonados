@@ -65,7 +65,10 @@ anywhere that serves static files:
   This builds the site and pushes `dist/` to the `gh-pages` branch. Enable Pages on that
   branch in the repo's Settings → Pages.
 - **Netlify / Vercel / Cloudflare Pages** — point the build command at `npm run build` and
-  the output directory at `dist`.
+  the output directory at `dist`. Cloudflare Pages' automatic framework detection requires
+  Vite 6 or newer (this project is pinned to Vite 6.x for that reason); if you fork this and
+  downgrade Vite, Cloudflare's build will fail with
+  `The version of Vite used in the project (...) cannot be automatically configured.`
 
 ## Tests
 
