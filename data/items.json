@@ -1,18 +1,107 @@
 [
   {
-    "name": "Example One",
-    "id": "1"
+    "name": "Estufa Fria Abandonada",
+    "id": "page1",
+    "image": "images/page1.webp",
+    "available": true,
+    "description": "A glass-domed greenhouse pavilion with peeling pink plaster, overtaken by shrubs climbing its stone columns."
   },
   {
-    "name": "Example Two",
-    "id": "2"
+    "name": "Casa do Gaveto Rosa",
+    "id": "page2",
+    "image": "images/page2.webp",
+    "available": false,
+    "description": "A pink corner townhouse with an ornate gable and brick chimney, its entrance boarded and marked with a mail sign."
   },
   {
-    "name": "test",
-    "id": "873a40ec-48be-4d42-ae31-94b4fd329fba"
+    "name": "Predio com Grafitis",
+    "id": "page3",
+    "image": "images/page3.webp",
+    "available": false,
+    "description": "A tilting three-story facade with cracked render, antennas on the roof, and layers of street art over the old tiles."
   },
   {
-    "name": "Nuevo test",
-    "id": "873a40ec-48be-4d42-ae31-94b4fd329fba"
+    "name": "Casa Cor-de-Rosa",
+    "id": "page4",
+    "image": "images/page4.webp",
+    "available": false,
+    "description": "A small pink house with a boarded window and checkerboard tiled base, tagged with graffiti along the front wall."
+  },
+  {
+    "name": "Antigo Cinema",
+    "id": "page5",
+    "image": "images/page5.webp",
+    "available": false,
+    "description": "A former cinema facade with bricked-up marquee and fluted pilasters, now covered in posters and street art."
+  },
+  {
+    "name": "Casa Redonda da Colina",
+    "id": "page6",
+    "image": "images/page6.webp",
+    "available": true,
+    "description": "A round stone cottage with a conical tiled roof and a weathered spiral staircase leading to the upper floor."
+  },
+  {
+    "name": "Casas Geminadas",
+    "id": "page7",
+    "image": "images/page7.webp",
+    "available": true,
+    "description": "A pair of semi-detached houses with ornamental cornices and a shared green gate between them."
+  },
+  {
+    "name": "Predio Nurca",
+    "id": "page8",
+    "image": "images/page8.webp",
+    "available": false,
+    "description": "A sun-bleached apartment block with patchy render and chimney pots, decorated with playful street art tags."
+  },
+  {
+    "name": "Casa do Passaro",
+    "id": "page9",
+    "image": "images/page9.webp",
+    "available": false,
+    "description": "A narrow townhouse with a wrought-iron balcony and flaking pink paint, marked by a hand-drawn bird mural."
+  },
+  {
+    "name": "Casas Geminadas Cor-de-Rosa",
+    "id": "page10",
+    "image": "images/page10.webp",
+    "available": true,
+    "description": "Twin terraced houses in pink and ochre under a shared arched pediment, with recycling bins out front."
+  },
+  {
+    "name": "Casa da Fonte",
+    "id": "page11",
+    "image": "images/page11.webp",
+    "available": false,
+    "description": "A corner house with shuttered doors and a built-in stone drinking fountain set into its curved wall."
+  },
+  {
+    "name": "Fabrica de Cerveja Portugalia",
+    "id": "page12",
+    "image": "images/page12.webp",
+    "available": false,
+    "description": "The 1913 facade of the old Portugalia beer factory, with arched windows and iron railings along the street."
+  },
+  {
+    "name": "Predio Azulejado",
+    "id": "page13",
+    "image": "images/page13.webp",
+    "available": false,
+    "description": "A tiled apartment building with blue patterned facade and a bright green ground floor covered in graffiti."
+  },
+  {
+    "name": "Sobrado com Varanda",
+    "id": "page14",
+    "image": "images/page14.webp",
+    "available": true,
+    "description": "A tall townhouse with an azulejo-tiled facade, wrought-iron balcony, and a stained-glass front door."
+  },
+  {
+    "name": "Predio Rosa da Encosta",
+    "id": "page15",
+    "image": "images/page15.webp",
+    "available": false,
+    "description": "A sloped pink facade with iron balconies and shuttered windows, tagged with colorful graffiti characters."
   }
 ]

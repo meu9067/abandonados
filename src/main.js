@@ -1,4 +1,8 @@
+import Handlebars from 'handlebars';
 import './style.scss';
+import itemTemplateSource from './templates/item.hbs?raw';
+import emptyTemplateSource from './templates/empty.hbs?raw';
+import { initReadMore } from './read-more.js';
 
 const GITHUB_OWNER = import.meta.env.VITE_GITHUB_OWNER || 'meu9067';
 const GITHUB_REPO = import.meta.env.VITE_GITHUB_REPO || 'abandonados';
@@ -7,12 +11,10 @@ const DATA_PATH = import.meta.env.VITE_DATA_PATH || 'data/items.json';
 
 const RAW_URL = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}/${DATA_PATH}`;
 const EDIT_URL = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/edit/${GITHUB_BRANCH}/${DATA_PATH}`;
+const LOCAL_URL = `/${DATA_PATH}`;
 
-function escapeHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
-}
+const itemTemplate = Handlebars.compile(itemTemplateSource);
+const emptyTemplate = Handlebars.compile(emptyTemplateSource);
 
 function renderItems(listEl, items) {
   listEl.innerHTML = '';
@@ -20,7 +22,7 @@ function renderItems(listEl, items) {
   if (!items.length) {
     const empty = document.createElement('li');
     empty.className = 'item-list__empty';
-    empty.textContent = 'No items yet.';
+    empty.innerHTML = emptyTemplate();
     listEl.appendChild(empty);
     return;
   }
@@ -28,16 +30,17 @@ function renderItems(listEl, items) {
   items.forEach((item) => {
     const li = document.createElement('li');
     li.className = 'item-list__item';
-    li.innerHTML = `
-      <span class="item-list__name">${escapeHtml(item.name)}</span>
-      <span class="item-list__id">#${escapeHtml(item.id)}</span>
-    `;
+    li.innerHTML = itemTemplate({
+      ...item,
+      available: item.available !== false,
+    });
     listEl.appendChild(li);
   });
 }
 
-export async function loadItems({ fetchImpl = fetch } = {}) {
-  const res = await fetchImpl(`${RAW_URL}?t=${Date.now()}`);
+export async function loadItems({ fetchImpl = fetch, local = import.meta.env.DEV } = {}) {
+  const url = local ? LOCAL_URL : `${RAW_URL}?t=${Date.now()}`;
+  const res = await fetchImpl(url);
   if (!res.ok) {
     throw new Error(`Failed to load items (${res.status})`);
   }
@@ -48,6 +51,8 @@ export async function init(doc = document) {
   const listEl = doc.getElementById('item-list');
   const statusEl = doc.getElementById('status');
   const sourceLink = doc.getElementById('source-link');
+
+  initReadMore(doc.querySelector('.introduction'));
 
   if (sourceLink) {
     sourceLink.href = EDIT_URL;

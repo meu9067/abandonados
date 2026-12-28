@@ -7,13 +7,32 @@ over `fetch()` at runtime.
 
 ## How it works
 
-- `data/items.json` — the data file, shape: `[{ "name": "", "id": "" }]`. Edit it directly on
-  GitHub (web UI, or clone/edit/push) to update what the page shows.
-- `src/main.js` — fetches `data/items.json` from
-  `https://raw.githubusercontent.com/<owner>/<repo>/<branch>/data/items.json` and renders the
-  list into the page. Also points the "edit on GitHub" link at the file's GitHub edit URL.
+- `data/items.json` — the data file, shape: `[{ "name", "id", "image", "available", "description" }]`.
+  Edit it directly on GitHub (web UI, or clone/edit/push) to update what the page shows. `image`
+  is a path relative to the deployed site (e.g. `images/page1.webp`).
+- `src/main.js` — loads `data/items.json` and renders the list into the page using the
+  Handlebars templates in `src/templates/`. Also points the "edit on GitHub" link at the file's
+  GitHub edit URL.
+  - **In dev** (`npm run dev`): fetches `/data/items.json` straight from the local filesystem
+    (Vite's dev server serves the project root), so edits to the file show up on refresh with
+    no network round-trip.
+  - **In a built/deployed site** (`npm run build` / `npm run preview` / production): fetches
+    `https://raw.githubusercontent.com/<owner>/<repo>/<branch>/data/items.json`, since
+    `data/items.json` isn't bundled into `dist/`.
+  - This switch is based on Vite's `import.meta.env.DEV`, and can be overridden by passing
+    `{ local: true | false }` to `loadItems()`.
+- `src/templates/` — Handlebars templates (`item.hbs`, `empty.hbs`) for the item list markup,
+  compiled at build time via Vite's `?raw` imports.
 - `src/style.scss` — styles, compiled by Vite via `sass`.
 - `index.html` — the single page; Vite bundles `src/main.js` and its CSS into it on build.
+
+### Images
+
+Original, full-size source images live in `src/images/` and are not served directly. Running
+`npm run images:compress` (or `npm run dev` / `npm run build`, which do it automatically via
+`predev`/`prebuild`) resizes them (max width 1600px) and converts them to compressed `.webp`
+files in `public/images/`, which Vite copies as-is into `dist/` on build. Reference the result
+in `data/items.json` as `images/<name>.webp`.
 
 ### Important: the GitHub repo must be public
 

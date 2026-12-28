@@ -1,6 +1,6 @@
 @use 'sass:color';
 
-$color-bg: #f7f7f9;
+$color-bg: #f9f9f9;
 $color-text: #1f2430;
 $color-primary: #3b5bdb;
 $color-danger: #d64545;
@@ -18,26 +18,14 @@ body {
   color: $color-text;
 }
 
+h1 {
+  text-align: center;
+}
+
 .site-header {
-  background: #fff;
-  border-bottom: 1px solid $color-border;
   padding: $spacing;
 }
 
-.site-nav {
-  display: flex;
-  gap: $spacing;
-
-  a {
-    color: $color-primary;
-    text-decoration: none;
-    font-weight: 600;
-
-    &:hover {
-      text-decoration: underline;
-    }
-  }
-}
 
 .site-main {
   max-width: 640px;
@@ -57,12 +45,117 @@ body {
   font-size: 0.9rem;
 }
 
+.introduction {
+  position: relative;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+
+  &--collapsed {
+    max-height: 8rem;
+
+    &::after {
+      opacity: 1;
+    }
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 3rem;
+    background: linear-gradient(to bottom, rgba($color-bg, 0), $color-bg);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  &__toggle {
+    margin-top: 0.75rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &::after {
+      transition: none;
+    }
+  }
+}
+
 .status {
   min-height: 1.5em;
 
   &--error {
     color: $color-danger;
     font-weight: 600;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  margin-top:20px;
+  align-self: center;
+
+  &:disabled,
+  &--disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 2px;
+  }
+
+  &--primary {
+    background: $color-primary;
+    border-color: $color-primary;
+    color: #fff;
+
+    &:hover:not(:disabled) {
+      background: color.adjust($color-primary, $lightness: -8%);
+      border-color: color.adjust($color-primary, $lightness: -8%);
+    }
+  }
+
+  &--secondary {
+    background: #fff;
+    border-color: $color-border;
+    color: $color-text;
+
+    &:hover:not(:disabled) {
+      border-color: $color-primary;
+      color: $color-primary;
+    }
+  }
+
+  &--danger {
+    background: $color-danger;
+    border-color: $color-danger;
+    color: #fff;
+
+    &:hover:not(:disabled) {
+      background: color.adjust($color-danger, $lightness: -8%);
+      border-color: color.adjust($color-danger, $lightness: -8%);
+    }
+  }
+
+  &--small {
+    padding: 0.3rem 0.65rem;
+    font-size: 0.8rem;
   }
 }
 
@@ -73,23 +166,69 @@ body {
 
   &__item {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    align-items: flex-start;
     gap: $spacing;
     background: #fff;
     border: 1px solid $color-border;
     border-radius: 6px;
     padding: 0.75rem 1rem;
     margin-bottom: 0.5rem;
+    position: relative;
+    flex-direction: column;
+  }
+
+  &__image {
+    width:100%;
+    height: 100%;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  &__details {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing;
   }
 
   &__name {
     font-weight: 600;
   }
 
+  &__description {
+    margin: 0.25rem 0;
+    color: color.adjust($color-text, $lightness: 25%);
+    font-size: 0.9rem;
+  }
+
   &__id {
     color: color.adjust($color-text, $lightness: 45%);
     font-size: 0.85rem;
+  }
+
+  &__status {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    white-space: nowrap;
+
+    &--available {
+      color: #1a7f37;
+      background: rgba(26, 127, 55, 0.12);
+    }
+
+    &--unavailable {
+      color: $color-danger;
+      background: rgba(214, 69, 69, 0.12);
+    }
   }
 
   &__empty {

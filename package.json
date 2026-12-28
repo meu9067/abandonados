@@ -4,6 +4,9 @@
   "description": "Static Vite app that displays items fetched from a JSON file hosted on GitHub",
   "type": "module",
   "scripts": {
+    "images:compress": "node scripts/compress-images.mjs",
+    "predev": "npm run images:compress",
+    "prebuild": "npm run images:compress",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
@@ -15,7 +18,11 @@
     "gh-pages": "^6.1.1",
     "jsdom": "^31.3.0",
     "sass": "^1.77.8",
+    "sharp": "^0.35.6",
     "vite": "^6.4.6",
     "vitest": "^3.2.7"
+  },
+  "dependencies": {
+    "handlebars": "^4.7.10"
   }
 }

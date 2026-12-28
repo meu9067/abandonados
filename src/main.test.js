@@ -22,13 +22,13 @@ describe('loadItems', () => {
     const data = [{ name: 'Example', id: '1' }];
     const fetchImpl = mockFetchOk(data);
 
-    await expect(loadItems({ fetchImpl })).resolves.toEqual(data);
+    await expect(loadItems({ fetchImpl, local: false })).resolves.toEqual(data);
   });
 
   test('includes a cache-busting query param in the request URL', async () => {
     const fetchImpl = mockFetchOk([]);
 
-    await loadItems({ fetchImpl });
+    await loadItems({ fetchImpl, local: false });
 
     expect(fetchImpl).toHaveBeenCalledTimes(1);
     const [url] = fetchImpl.mock.calls[0];
@@ -38,7 +38,26 @@ describe('loadItems', () => {
   test('throws when the response is not ok', async () => {
     const fetchImpl = mockFetchError(404);
 
-    await expect(loadItems({ fetchImpl })).rejects.toThrow('Failed to load items (404)');
+    await expect(loadItems({ fetchImpl, local: false })).rejects.toThrow('Failed to load items (404)');
+  });
+
+  test('fetches the local data file (no cache-busting) when local is true', async () => {
+    const fetchImpl = mockFetchOk([]);
+
+    await loadItems({ fetchImpl, local: true });
+
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    const [url] = fetchImpl.mock.calls[0];
+    expect(url).toBe('/data/items.json');
+  });
+
+  test('defaults to the local data file in dev mode', async () => {
+    const fetchImpl = mockFetchOk([]);
+
+    await loadItems({ fetchImpl });
+
+    const [url] = fetchImpl.mock.calls[0];
+    expect(url).toBe('/data/items.json');
   });
 });
 
