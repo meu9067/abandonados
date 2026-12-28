@@ -1,5 +1,4 @@
-echo "# abandonados" >> README.md[
-  {
+[  {
     "name": "Example One",
     "id": "1"
   },
