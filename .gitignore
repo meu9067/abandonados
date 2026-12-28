@@ -1,5 +1,4 @@
 node_modules/
-public/css/*.css
-coverage/
+dist/
 .env
-
+.idea/

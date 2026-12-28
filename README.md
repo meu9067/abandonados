@@ -1,63 +1,79 @@
-# Express + Handlebars + SCSS app
+# Abandonados
 
-## Structure
+A static Vite page that displays a list of items (`{ name, id }`) loaded directly from a
+JSON file hosted on GitHub. There is no backend/server, no admin UI, and no build-time API key —
+the data is edited straight through GitHub (web UI or git) and the page fetches the raw file
+over `fetch()` at runtime.
 
-- `server.js` – thin entry point: requires `app.js` and starts listening on `PORT`.
-- `app.js` – the Express app itself (Handlebars setup, middleware, routes). Exported separately from `server.js` so tests can exercise it with Supertest without binding a port.
-- `routes/index.js` – `GET /` renders the items list read from `data/items.json`.
-- `routes/admin.js` – `GET /admin` renders the admin page shell; JSON API under `/admin/api/items`:
-  - `GET /admin/api/items` – list items
-  - `POST /admin/api/items` – add `{ name }`
-  - `PUT /admin/api/items/:id` – update `{ name }`
-  - `DELETE /admin/api/items/:id` – remove an item
-- `lib/items.js` – helper module for reading/writing the JSON data file. Reads the path from `DATA_FILE` env var (falling back to `data/items.json`), so tests can point it at a temp file.
-- `data/items.json` – the JSON data store, shape: `[{ "name": "", "id": "" }]`.
-- `views/` – Handlebars templates (`layouts/main.hbs`, `index.hbs`, `admin.hbs`, `404.hbs`).
-- `public/js/admin.js` – client-side script; fetches `/admin/api/items` and calls the API with `fetch` to add/edit/delete without reloading the page.
-- `scss/style.scss` – source styles, compiled to `public/css/style.css`.
-- `nodemon.json` – restricts nodemon's watch to app code (`server.js`, `routes`, `lib`, `views`) and ignores `data/` and `public/`, so writes to `data/items.json` don't trigger a restart loop.
-- `middleware/adminAuth.js` – HTTP Basic Auth middleware protecting `/admin` and `/admin/api/*`, configured via `ADMIN_USER` / `ADMIN_PASS` env vars.
-- `tests/` – Jest + Supertest test suite:
-  - `tests/items.test.js` – unit tests for `lib/items.js`, each run against its own temp JSON file.
-  - `tests/routes.test.js` – integration tests for every route/API endpoint, also isolated via a temp JSON file per test.
+## How it works
+
+- `data/items.json` — the data file, shape: `[{ "name": "", "id": "" }]`. Edit it directly on
+  GitHub (web UI, or clone/edit/push) to update what the page shows.
+- `src/main.js` — fetches `data/items.json` from
+  `https://raw.githubusercontent.com/<owner>/<repo>/<branch>/data/items.json` and renders the
+  list into the page. Also points the "edit on GitHub" link at the file's GitHub edit URL.
+- `src/style.scss` — styles, compiled by Vite via `sass`.
+- `index.html` — the single page; Vite bundles `src/main.js` and its CSS into it on build.
+
+### Important: the GitHub repo must be public
+
+Client-side `fetch()` has no safe way to carry a GitHub token (anything embedded in the built
+JS is visible to anyone), so this only works against a **public** repo. If the repo is private,
+`raw.githubusercontent.com` returns a 404 and the page will show a "Could not load items" error.
+
+To make this work:
+1. Push this repository to GitHub (`git push origin main`).
+2. In the repo's GitHub Settings → General → Danger Zone, change visibility to **Public** (if
+   it isn't already).
+3. Confirm the raw URL resolves: `https://raw.githubusercontent.com/<owner>/<repo>/main/data/items.json`
+   should return the JSON, not a 404.
+
+If you'd rather keep the repo private, don't use this GitHub-fetch approach — host
+`items.json` on a dedicated JSON host instead (e.g. npoint.io, jsonbin.io) and point
+`VITE_DATA_URL`-style config at that instead.
+
+## Configuration
+
+The GitHub owner/repo/branch/path are read from Vite env vars, with defaults matching this
+repo. Override them with a `.env` file (see `.env.example`) if you fork this:
+
+```
+VITE_GITHUB_OWNER=meu9067
+VITE_GITHUB_REPO=abandonados
+VITE_GITHUB_BRANCH=main
+VITE_DATA_PATH=data/items.json
+```
 
 ## Usage
 
 ```bash
 npm install
-npm start      # builds css then starts the server on http://localhost:3000
+npm run dev       # start the Vite dev server with HMR
+npm run build     # build the static site into dist/
+npm run preview   # preview the production build locally
 ```
 
-During development:
+## Deployment
 
-```bash
-npm run watch:css   # recompiles scss on change (standalone)
-npm run dev         # builds css once, then runs sass --watch and nodemon together
-```
+Since this is now a fully static site (just the contents of `dist/`), you can host it
+anywhere that serves static files:
 
-`npm run dev` uses `concurrently` to run two watchers side by side, labeled `[sass]` and `[server]` in the output:
-- `sass --watch` recompiles `scss/style.scss` → `public/css/style.css` whenever the scss changes.
-- `nodemon` restarts the server whenever app code changes (see `nodemon.json` for what it watches).
-
-- `/` – read-only list of items from `data/items.json`.
-- `/admin` – add, edit, and delete items via a JSON-backed admin page. The page loads data asynchronously and updates it in place through `fetch` calls to `/admin/api/items`, instead of full page reloads.
-
-## Admin authentication
-
-`/admin` and `/admin/api/*` are protected with HTTP Basic Auth. Set credentials via environment variables before starting the server:
-
-```bash
-ADMIN_USER=someone ADMIN_PASS=a-strong-password npm start
-```
-
-If either variable is missing, the server falls back to `admin` / `admin` and prints a warning on startup — convenient for local development, but **do not deploy without setting real credentials**. Basic Auth sends credentials on every request, so always serve this over HTTPS in production.
+- **GitHub Pages** — a `deploy` script is included using `gh-pages`:
+  ```bash
+  npm run deploy
+  ```
+  This builds the site and pushes `dist/` to the `gh-pages` branch. Enable Pages on that
+  branch in the repo's Settings → Pages.
+- **Netlify / Vercel / Cloudflare Pages** — point the build command at `npm run build` and
+  the output directory at `dist`.
 
 ## Tests
 
 ```bash
-npm test          # runs the Jest suite once
+npm test          # runs the Vitest suite once
 npm run test:watch  # re-runs on file changes
 ```
 
-Tests never touch the real `data/items.json` — each test sets `DATA_FILE` to a fresh temp file before requiring `lib/items.js` / `app.js`, so the suite is isolated and safe to run repeatedly. It also sets `ADMIN_USER` / `ADMIN_PASS` to known test values and authenticates admin requests with Supertest's `.auth()`, plus asserts that unauthenticated/incorrect credentials are rejected with `401`.
-# abandonados
+`src/main.test.js` covers `loadItems` (the fetch call, cache-busting, and error handling) and
+`init` (rendering items into the DOM, the empty state, and the error state), using jsdom and a
+mocked `fetch`.
