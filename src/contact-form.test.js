@@ -113,7 +113,8 @@ describe('initContactForm', () => {
     const fetchImpl = mockFetchOk();
     const { open, overlay } = initContactForm(document, {
       fetchImpl,
-      endpoint: 'https://formsubmit.co/ajax/someone@example.com',
+      endpoint: 'https://api.web3forms.com/submit',
+      accessKey: 'test-access-key',
     });
 
     open(ITEM);
@@ -127,10 +128,11 @@ describe('initContactForm', () => {
 
     expect(fetchImpl).toHaveBeenCalledTimes(1);
     const [url, requestInit] = fetchImpl.mock.calls[0];
-    expect(url).toBe('https://formsubmit.co/ajax/someone@example.com');
+    expect(url).toBe('https://api.web3forms.com/submit');
     expect(requestInit.method).toBe('POST');
 
     const body = JSON.parse(requestInit.body);
+    expect(body.access_key).toBe('test-access-key');
     expect(body.name).toBe('Jane Doe');
     expect(body.email).toBe('jane@example.com');
     expect(body.phone).toBe('555-1234');
@@ -138,8 +140,28 @@ describe('initContactForm', () => {
     expect(body.item_name).toBe(ITEM.name);
   });
 
+  test('shows an inline error and does not call fetch when no access key is configured', async () => {
+    const fetchImpl = mockFetchOk();
+    const { open, overlay } = initContactForm(document, { fetchImpl, accessKey: '' });
+
+    open(ITEM);
+    overlay.querySelector('[name="name"]').value = 'Jane Doe';
+    overlay.querySelector('[name="email"]').value = 'jane@example.com';
+
+    overlay.querySelector('form').dispatchEvent(new Event('submit', { cancelable: true }));
+    await Promise.resolve();
+
+    expect(fetchImpl).not.toHaveBeenCalled();
+    const statusEl = overlay.querySelector('[data-role="status"]');
+    expect(statusEl.textContent).toContain('VITE_WEB3FORMS_ACCESS_KEY');
+    expect(statusEl.classList.contains('status--error')).toBe(true);
+  });
+
   test('shows a success message and resets the form after a successful submit', async () => {
-    const { open, overlay } = initContactForm(document, { fetchImpl: mockFetchOk() });
+    const { open, overlay } = initContactForm(document, {
+      fetchImpl: mockFetchOk(),
+      accessKey: 'test-access-key',
+    });
 
     open(ITEM);
     overlay.querySelector('[name="name"]').value = 'Jane Doe';
@@ -156,7 +178,10 @@ describe('initContactForm', () => {
   });
 
   test('shows an error message when the submit fails', async () => {
-    const { open, overlay } = initContactForm(document, { fetchImpl: mockFetchError(500) });
+    const { open, overlay } = initContactForm(document, {
+      fetchImpl: mockFetchError(500),
+      accessKey: 'test-access-key',
+    });
 
     open(ITEM);
     overlay.querySelector('[name="name"]').value = 'Jane Doe';

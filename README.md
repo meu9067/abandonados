@@ -41,17 +41,21 @@ Each available item has an "I'm interested" button (`item.hbs`). Clicking it ope
 item's `id`, `name`, `description`, and `image`, plus empty `name`, `email`, and `phone` fields
 for the visitor to fill in.
 
-On submit, the form is posted as JSON to a [FormSubmit.co](https://formsubmit.co) AJAX
-endpoint — a free static-form backend that forwards submissions by email, with no server or
-account required up front:
+On submit, the form is posted as JSON to the [Web3Forms](https://web3forms.com) API — a free
+static-form backend that forwards submissions by email, with fast delivery and no one-time
+email-confirmation step:
 
-- Default endpoint: `https://formsubmit.co/ajax/miguelesquirol@gmail.com`
-- Override it with `VITE_CONTACT_FORM_ENDPOINT` in `.env` (see `.env.example`) to point at a
-  different destination email or your own FormSubmit form ID.
+1. Get a free access key at <https://web3forms.com> using `miguelesquirol@gmail.com` as the
+   destination address.
+2. Set it in `.env` (see `.env.example`):
+   ```
+   VITE_WEB3FORMS_ACCESS_KEY=your-web3forms-access-key
+   ```
+3. Rebuild/redeploy. Without a key configured, the form shows an inline error instead of
+   silently failing.
 
-**One-time activation:** the first submission to a new destination email triggers a
-confirmation email from FormSubmit to that address; the owner has to click the confirmation
-link before further submissions go through automatically.
+The endpoint itself (`https://api.web3forms.com/submit`) can also be overridden via
+`VITE_CONTACT_FORM_ENDPOINT` if you ever need to point at a different form backend.
 
 ### Important: the GitHub repo must be public
 
