@@ -235,3 +235,122 @@ h1 {
     color: color.adjust($color-text, $lightness: 45%);
   }
 }
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing;
+  z-index: 100;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.modal {
+  position: relative;
+  background: #fff;
+  border-radius: 8px;
+  padding: $spacing * 1.5;
+  width: 100%;
+  max-width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+
+  &__close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.75rem;
+    border: none;
+    background: none;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    color: color.adjust($color-text, $lightness: 30%);
+
+    &:hover {
+      color: $color-text;
+    }
+  }
+
+  &__preview {
+    display: flex;
+    gap: $spacing;
+    align-items: flex-start;
+    margin-bottom: $spacing;
+    padding-bottom: $spacing;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__preview-image {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    flex-shrink: 0;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__preview-name {
+    font-weight: 600;
+    margin: 0 0 0.25rem;
+  }
+
+  &__preview-description {
+    margin: 0 0 0.25rem;
+    font-size: 0.9rem;
+    color: color.adjust($color-text, $lightness: 25%);
+  }
+
+  &__preview-id {
+    margin: 0;
+    font-size: 0.8rem;
+    color: color.adjust($color-text, $lightness: 45%);
+  }
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    input,
+    textarea {
+      font: inherit;
+      padding: 0.5rem;
+      border: 1px solid $color-border;
+      border-radius: 6px;
+      resize: vertical;
+
+      &:focus-visible {
+        outline: 2px solid $color-primary;
+        outline-offset: 1px;
+      }
+    }
+  }
+
+  &__status {
+    min-height: 1.2em;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+    margin-top: 0.25rem;
+  }
+}

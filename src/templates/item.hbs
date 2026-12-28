@@ -11,5 +11,8 @@
   {{#if description}}
     <p class="item-list__description">{{description}}</p>
   {{/if}}
-        <button  {{#if available}}{{else}}disabled{{/if}} class="btn">I'm interested</button>
+        <button type="button" {{#if available}}{{else}}disabled{{/if}} class="btn item-list__contact"
+          data-id="{{id}}" data-name="{{name}}" data-description="{{description}}" data-image="{{image}}">
+          I'm interested
+        </button>
 </div>

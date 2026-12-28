@@ -34,6 +34,25 @@ Original, full-size source images live in `src/images/` and are not served direc
 files in `public/images/`, which Vite copies as-is into `dist/` on build. Reference the result
 in `data/items.json` as `images/<name>.webp`.
 
+### Contact form ("I'm interested")
+
+Each available item has an "I'm interested" button (`item.hbs`). Clicking it opens a modal
+(`src/templates/contact-form.hbs`, wired up by `src/contact-form.js`) pre-filled with that
+item's `id`, `name`, `description`, and `image`, plus empty `name`, `email`, and `phone` fields
+for the visitor to fill in.
+
+On submit, the form is posted as JSON to a [FormSubmit.co](https://formsubmit.co) AJAX
+endpoint — a free static-form backend that forwards submissions by email, with no server or
+account required up front:
+
+- Default endpoint: `https://formsubmit.co/ajax/miguelesquirol@gmail.com`
+- Override it with `VITE_CONTACT_FORM_ENDPOINT` in `.env` (see `.env.example`) to point at a
+  different destination email or your own FormSubmit form ID.
+
+**One-time activation:** the first submission to a new destination email triggers a
+confirmation email from FormSubmit to that address; the owner has to click the confirmation
+link before further submissions go through automatically.
+
 ### Important: the GitHub repo must be public
 
 Client-side `fetch()` has no safe way to carry a GitHub token (anything embedded in the built

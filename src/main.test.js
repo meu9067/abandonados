@@ -113,4 +113,46 @@ describe('init', () => {
       'https://github.com/meu9067/abandonados/edit/main/data/items.json'
     );
   });
+
+  test('clicking an item\'s "I\'m interested" button opens the contact form pre-filled', async () => {
+    global.fetch = mockFetchOk([
+      {
+        name: 'Casa Abandonada',
+        id: '1',
+        image: 'images/page1.webp',
+        available: true,
+        description: 'A derelict townhouse.',
+      },
+    ]);
+
+    await init();
+
+    document.querySelector('.item-list__contact').click();
+
+    const overlay = document.querySelector('.modal-overlay');
+    expect(overlay.hidden).toBe(false);
+    expect(overlay.querySelector('[data-role="name"]').textContent).toBe('Casa Abandonada');
+    expect(overlay.querySelector('[data-role="description"]').textContent).toBe(
+      'A derelict townhouse.'
+    );
+    expect(overlay.querySelector('[name="item_id"]').value).toBe('1');
+  });
+
+  test('does not open the contact form for a disabled (unavailable) item', async () => {
+    global.fetch = mockFetchOk([
+      {
+        name: 'Casa Indisponivel',
+        id: '2',
+        available: false,
+        description: 'Not available.',
+      },
+    ]);
+
+    await init();
+
+    document.querySelector('.item-list__contact').click();
+
+    const overlay = document.querySelector('.modal-overlay');
+    expect(overlay.hidden).toBe(true);
+  });
 });

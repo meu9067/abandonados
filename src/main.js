@@ -3,6 +3,7 @@ import './style.scss';
 import itemTemplateSource from './templates/item.hbs?raw';
 import emptyTemplateSource from './templates/empty.hbs?raw';
 import { initReadMore } from './read-more.js';
+import { initContactForm } from './contact-form.js';
 
 const GITHUB_OWNER = import.meta.env.VITE_GITHUB_OWNER || 'meu9067';
 const GITHUB_REPO = import.meta.env.VITE_GITHUB_REPO || 'abandonados';
@@ -53,6 +54,20 @@ export async function init(doc = document) {
   const sourceLink = doc.getElementById('source-link');
 
   initReadMore(doc.querySelector('.introduction'));
+
+  const contactForm = initContactForm(doc);
+  listEl.addEventListener('click', (event) => {
+    const trigger = event.target.closest('.item-list__contact');
+    if (!trigger || trigger.disabled) {
+      return;
+    }
+    contactForm.open({
+      id: trigger.dataset.id,
+      name: trigger.dataset.name,
+      description: trigger.dataset.description,
+      image: trigger.dataset.image,
+    });
+  });
 
   if (sourceLink) {
     sourceLink.href = EDIT_URL;
