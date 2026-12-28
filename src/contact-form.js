@@ -24,8 +24,8 @@ const DEFAULT_ENDPOINT = 'https://api.web3forms.com/submit';
  * @returns {{ open: (item: object) => void, close: () => void, overlay: HTMLElement }}
  */
 export function initContactForm(doc = document, { fetchImpl = fetch, endpoint, accessKey } = {}) {
-  const formEndpoint = endpoint || import.meta.env.VITE_CONTACT_FORM_ENDPOINT || DEFAULT_ENDPOINT;
-  const formAccessKey = accessKey || import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '';
+  const formEndpoint = endpoint ?? import.meta.env.VITE_CONTACT_FORM_ENDPOINT ?? DEFAULT_ENDPOINT;
+  const formAccessKey = accessKey ?? import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ?? '';
 
   const wrapper = doc.createElement('div');
   wrapper.innerHTML = contactFormTemplate();

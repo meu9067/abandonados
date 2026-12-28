@@ -4,6 +4,7 @@ import itemTemplateSource from './templates/item.hbs?raw';
 import emptyTemplateSource from './templates/empty.hbs?raw';
 import { initReadMore } from './read-more.js';
 import { initContactForm } from './contact-form.js';
+import { initScrollReveal } from './scroll-reveal.js';
 
 const GITHUB_OWNER = import.meta.env.VITE_GITHUB_OWNER || 'meu9067';
 const GITHUB_REPO = import.meta.env.VITE_GITHUB_REPO || 'abandonados';
@@ -37,6 +38,8 @@ function renderItems(listEl, items) {
     });
     listEl.appendChild(li);
   });
+
+  initScrollReveal(listEl.querySelectorAll('.item-list__item'), { doc: listEl.ownerDocument });
 }
 
 export async function loadItems({ fetchImpl = fetch, local = import.meta.env.DEV } = {}) {
