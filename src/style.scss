@@ -168,10 +168,55 @@ h1 {
   }
 }
 
+.quote {
+  margin: 0;
+  padding: 3rem 1.25rem;
+  font-style: italic;
+  color: color.adjust($color-text, $lightness: 15%);
+  font-size: 2rem;
+  font-weight: bold;
+  position: relative;
+
+  p {
+    margin: 0 0 0.35rem;
+    white-space: pre-line;
+
+    &::before {
+      content: open-quote;
+      left: -10px;
+      top: 20px;
+    }
+
+    &::after {
+      content: close-quote;
+      margin-top: -10px;
+    }
+
+    &::before,
+    &::after {
+      quotes: '“' '”';
+      position: absolute;
+      font-size: 4rem;
+      color: rgba(151, 122, 52, 0.58);
+    }
+  }
+
+  &__author {
+    padding-top: 1rem;
+    font-style: normal;
+    font-size: 1rem;
+    color: color.adjust($color-text, $lightness: 30%);
+  }
+}
+
 .item-list {
   list-style: none;
   margin: 0;
   padding: 0;
+
+  &__quote {
+    margin-bottom: 0.5rem;
+  }
 
   &__item {
     display: flex;

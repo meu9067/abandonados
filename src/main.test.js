@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { init, loadItems } from './main.js';
+import quotes from './data/quotes.json';
 
 function mockFetchOk(data) {
   return vi.fn().mockResolvedValue({
@@ -83,6 +84,37 @@ describe('init', () => {
     expect(document.getElementById('item-list').textContent).toContain('Example One');
     expect(document.getElementById('item-list').textContent).toContain('Example Two');
     expect(document.getElementById('status').textContent).toBe('');
+  });
+
+  test('intercalates a quote after every two items, drawn from the quotes data', async () => {
+    global.fetch = mockFetchOk([
+      { name: 'One', id: '1' },
+      { name: 'Two', id: '2' },
+      { name: 'Three', id: '3' },
+      { name: 'Four', id: '4' },
+      { name: 'Five', id: '5' },
+      { name: 'Six', id: '6' },
+      { name: 'Seven', id: '7' },
+    ]);
+
+    await init();
+
+    const children = [...document.getElementById('item-list').children];
+    const quoteIndexes = children.reduce((acc, el, i) => {
+      if (el.classList.contains('item-list__quote')) acc.push(i);
+      return acc;
+    }, []);
+
+    expect(quoteIndexes).toEqual([2, 5, 8]);
+    expect(children.filter((el) => el.classList.contains('item-list__item'))).toHaveLength(7);
+
+    const quoteEls = document.querySelectorAll('.item-list__quote .quote');
+    expect(quoteEls).toHaveLength(3);
+    quoteEls.forEach((quoteEl) => {
+      const text = quoteEl.querySelector('p').textContent;
+      const author = quoteEl.querySelector('.quote__author').textContent;
+      expect(quotes.some((q) => text.includes(q.text) && author.includes(q.author))).toBe(true);
+    });
   });
 
   test('renders an empty state when there are no items', async () => {

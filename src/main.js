@@ -2,6 +2,9 @@ import Handlebars from 'handlebars';
 import './style.scss';
 import itemTemplateSource from './templates/item.hbs?raw';
 import emptyTemplateSource from './templates/empty.hbs?raw';
+import introductionTemplateSource from './templates/introduction.hbs?raw';
+import quoteTemplateSource from './templates/quote.hbs?raw';
+import quotes from './data/quotes.json';
 import { initReadMore } from './read-more.js';
 import { initContactForm } from './contact-form.js';
 import { initScrollReveal } from './scroll-reveal.js';
@@ -17,6 +20,24 @@ const LOCAL_URL = `/${DATA_PATH}`;
 
 const itemTemplate = Handlebars.compile(itemTemplateSource);
 const emptyTemplate = Handlebars.compile(emptyTemplateSource);
+const introductionTemplate = Handlebars.compile(introductionTemplateSource);
+const quoteTemplate = Handlebars.compile(quoteTemplateSource);
+
+/**
+ * Returns a shuffled copy of an array (Fisher-Yates).
+ *
+ * @template T
+ * @param {T[]} array
+ * @returns {T[]}
+ */
+function shuffle(array) {
+  const result = [...array];
+  for (let i = result.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
 
 function renderItems(listEl, items) {
   listEl.innerHTML = '';
@@ -29,7 +50,9 @@ function renderItems(listEl, items) {
     return;
   }
 
-  items.forEach((item) => {
+  const shuffledQuotes = shuffle(quotes);
+
+  items.forEach((item, index) => {
     const li = document.createElement('li');
     li.className = 'item-list__item';
     li.innerHTML = itemTemplate({
@@ -37,6 +60,15 @@ function renderItems(listEl, items) {
       available: item.available !== false,
     });
     listEl.appendChild(li);
+
+    const isLast = index === items.length - 1;
+    if (!isLast && (index + 1) % 2 === 0 && shuffledQuotes.length) {
+      const quote = shuffledQuotes[((index + 1) / 2 - 1) % shuffledQuotes.length];
+      const quoteLi = document.createElement('li');
+      quoteLi.className = 'item-list__quote';
+      quoteLi.innerHTML = quoteTemplate(quote);
+      listEl.appendChild(quoteLi);
+    }
   });
 
   initScrollReveal(listEl.querySelectorAll('.item-list__item'), { doc: listEl.ownerDocument });
@@ -55,6 +87,11 @@ export async function init(doc = document) {
   const listEl = doc.getElementById('item-list');
   const statusEl = doc.getElementById('status');
   const sourceLink = doc.getElementById('source-link');
+
+  const introductionMount = doc.getElementById('introduction');
+  if (introductionMount) {
+    introductionMount.outerHTML = introductionTemplate();
+  }
 
   initReadMore(doc.querySelector('.introduction'));
 
