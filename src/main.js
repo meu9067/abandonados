@@ -59,6 +59,12 @@ export async function init(doc = document) {
   initReadMore(doc.querySelector('.introduction'));
 
   const contactForm = initContactForm(doc);
+
+  const contactMeBtn = doc.getElementById('contact-me');
+  contactMeBtn?.addEventListener('click', () => {
+    contactForm.open();
+  });
+
   listEl.addEventListener('click', (event) => {
     const trigger = event.target.closest('.item-list__contact');
     if (!trigger || trigger.disabled) {

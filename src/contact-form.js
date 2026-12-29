@@ -34,6 +34,8 @@ export function initContactForm(doc = document, { fetchImpl = fetch, endpoint, a
 
   const form = overlay.querySelector('[data-role="form"]');
   const statusEl = overlay.querySelector('[data-role="status"]');
+  const titleEl = overlay.querySelector('[data-role="title"]');
+  const previewEl = overlay.querySelector('[data-role="preview"]');
   const imageEl = overlay.querySelector('[data-role="image"]');
   const nameEl = overlay.querySelector('[data-role="name"]');
   const descriptionEl = overlay.querySelector('[data-role="description"]');
@@ -58,6 +60,13 @@ export function initContactForm(doc = document, { fetchImpl = fetch, endpoint, a
   }
 
   function open(item = {}) {
+    const hasItem = Boolean(item.id || item.name || item.description || item.image);
+
+    titleEl.textContent = hasItem
+      ? 'Tenho informação sobre este espaço'
+      : 'Contacta-me';
+    previewEl.hidden = !hasItem;
+
     nameEl.textContent = item.name || '';
     descriptionEl.textContent = item.description || '';
     idEl.textContent = item.id ? `#${item.id}` : '';

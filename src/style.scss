@@ -20,17 +20,18 @@ body {
 
 h1 {
   text-align: center;
+  margin-bottom: 0;
 }
 
 .site-header {
-  padding: $spacing;
+  padding: $spacing $spacing 0 $spacing ;
 }
 
 
 .site-main {
   max-width: 640px;
   margin: 0 auto;
-  padding: $spacing * 2 $spacing;
+  padding: $spacing;
 }
 
 .site-footer {
@@ -54,7 +55,7 @@ h1 {
     max-height: 8rem;
 
     &::after {
-      opacity: 1;
+      opacity: 1 !important;
     }
   }
 
