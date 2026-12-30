@@ -1,0 +1,10 @@
+<div class="modal__preview" data-role="preview">
+  <img class="modal__preview-image" data-role="image" src="{{image}}" alt="{{address}}" {{#unless image}}hidden{{/unless}} />
+  <div>
+    <p class="modal__preview-name" data-role="name">{{address}} - Circa {{year}}</p>
+      <p class="item-list__description">Aquarela e caneta de tinta <br/>
+          {{#if square}} 21.59 × 21.59 cm {{else}} 21.59 × 27.94 cm {{/if}}</p>
+    <p class="modal__preview-description" data-role="description">{{description}}</p>
+    <p class="modal__preview-id" data-role="id">{{#if id}}#{{id}}{{/if}}</p>
+  </div>
+</div>

@@ -1,0 +1,8 @@
+<label class="contact-form__field">
+  {{label}}
+  {{#if textarea}}
+    <textarea name="{{name}}" rows="{{rows}}" {{#if placeholder}}placeholder="{{placeholder}}"{{/if}}></textarea>
+  {{else}}
+    <input type="{{type}}" name="{{name}}" {{#if required}}required{{/if}} {{#if placeholder}}placeholder="{{placeholder}}"{{/if}} />
+  {{/if}}
+</label>
