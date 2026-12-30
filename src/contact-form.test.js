@@ -19,7 +19,9 @@ function mockFetchError(status) {
 
 const ITEM = {
   id: '873a40ec',
-  name: 'Casa Abandonada',
+  address: 'Casa Abandonada',
+  year: '2010',
+  square: true,
   description: 'A derelict townhouse.',
   image: 'images/page1.webp',
 };
@@ -42,14 +44,14 @@ describe('initContactForm', () => {
     open(ITEM);
 
     expect(overlay.hidden).toBe(false);
-    expect(overlay.querySelector('[data-role="name"]').textContent).toBe(ITEM.name);
+    expect(overlay.querySelector('[data-role="name"]').textContent).toBe(`${ITEM.address} - Circa ${ITEM.year}`);
     expect(overlay.querySelector('[data-role="description"]').textContent).toBe(ITEM.description);
     expect(overlay.querySelector('[data-role="id"]').textContent).toBe(`#${ITEM.id}`);
     expect(overlay.querySelector('[data-role="image"]').src).toContain(ITEM.image);
     expect(overlay.querySelector('[data-role="image"]').hidden).toBe(false);
 
     expect(overlay.querySelector('[name="item_id"]').value).toBe(ITEM.id);
-    expect(overlay.querySelector('[name="item_name"]').value).toBe(ITEM.name);
+    expect(overlay.querySelector('[name="item_name"]').value).toBe(ITEM.address);
     expect(overlay.querySelector('[name="item_description"]').value).toBe(ITEM.description);
     expect(overlay.querySelector('[name="item_image"]').value).toBe(ITEM.image);
   });
@@ -57,7 +59,7 @@ describe('initContactForm', () => {
   test('hides the preview image when the item has none', () => {
     const { open, overlay } = initContactForm(document, { fetchImpl: mockFetchOk() });
 
-    open({ id: '1', name: 'No image item' });
+    open({ id: '1', address: 'No image item' });
 
     expect(overlay.querySelector('[data-role="image"]').hidden).toBe(true);
   });
@@ -137,7 +139,7 @@ describe('initContactForm', () => {
     expect(body.email).toBe('jane@example.com');
     expect(body.phone).toBe('555-1234');
     expect(body.item_id).toBe(ITEM.id);
-    expect(body.item_name).toBe(ITEM.name);
+    expect(body.item_name).toBe(ITEM.address);
   });
 
   test('shows an inline error and does not call fetch when no access key is configured', async () => {

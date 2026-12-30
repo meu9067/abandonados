@@ -1,42 +1,24 @@
 <div class="modal-overlay" data-role="overlay" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="contact-form-title">
     <button type="button" class="modal__close" data-role="close" aria-label="Fechar">&times;</button>
-    <h2 id="contact-form-title" data-role="title">Tenho informação sobre este espaço</h2>
+    <h2 id="contact-form-title" data-role="title">{{title}}</h2>
 
-    <div class="modal__preview" data-role="preview" hidden>
-      <img class="modal__preview-image" data-role="image" alt="" hidden />
-      <div>
-        <p class="modal__preview-name" data-role="name"></p>
-        <p class="modal__preview-description" data-role="description"></p>
-        <p class="modal__preview-id" data-role="id"></p>
-      </div>
-    </div>
+    {{#if hasItem}}
+      {{> item-preview item}}
+    {{/if}}
 
     <form class="contact-form" data-role="form" novalidate>
-      <input type="hidden" name="access_key" data-role="field-access-key" />
-      <input type="hidden" name="subject" value="Abandonados - novo contacto" />
-      <input type="hidden" name="from_name" value="Abandonados" />
-      <input type="hidden" name="item_id" data-role="field-id" />
-      <input type="hidden" name="item_name" data-role="field-name" />
-      <input type="hidden" name="item_description" data-role="field-description" />
-      <input type="hidden" name="item_image" data-role="field-image" />
+      {{> contact-form-hidden-fields}}
 
-      <label class="contact-form__field">
-        Nome
-        <input type="text" name="name" required />
-      </label>
-      <label class="contact-form__field">
-        Email
-        <input type="email" name="email" required />
-      </label>
-      <label class="contact-form__field">
-        Telefone
-        <input type="tel" name="phone" />
-      </label>
-      <label class="contact-form__field">
-        Mensagem
-        <textarea name="message" rows="4" placeholder="Partilha o que sabes sobre este espaço..."></textarea>
-      </label>
+      {{> form-field label="Nome" type="text" name="name" required=true}}
+      {{> form-field label="Email" type="email" name="email" required=true}}
+      {{> form-field label="Telefone" type="tel" name="phone"}}
+      {{#if hasItem}}
+        {{> purchase-type-field}}
+        {{> form-field label="Morada de entrega" name="message" textarea=true rows="4" placeholder="(apenas em Lisboa)"}}
+      {{else}}
+        {{> form-field label="Mensagem" name="message" textarea=true rows="4" placeholder="Deixa-me uma mensagem"}}
+      {{/if}}
 
       <p class="status contact-form__status" data-role="status" role="status"></p>
 

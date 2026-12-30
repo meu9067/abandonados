@@ -1,107 +1,219 @@
 [
   {
-    "name": "Estufa Fria Abandonada",
-    "id": "page1",
-    "image": "images/page1.webp",
-    "available": true,
-    "description": "A glass-domed greenhouse pavilion with peeling pink plaster, overtaken by shrubs climbing its stone columns."
+    "id": "abandonados001",
+    "address": "Moinho Tapada de Necessidades",
+    "year": 2026,
+    "square": true,
+    "available": true
   },
   {
-    "name": "Casa do Gaveto Rosa",
-    "id": "page2",
-    "image": "images/page2.webp",
-    "available": false,
-    "description": "A pink corner townhouse with an ornate gable and brick chimney, its entrance boarded and marked with a mail sign."
+    "id": "abandonados002",
+    "address": "Cinema Paris - Rua Domingos Sequeiros 30",
+    "year": 2026,
+    "square": true,
+    "available": true
+
   },
   {
-    "name": "Predio com Grafitis",
-    "id": "page3",
-    "image": "images/page3.webp",
-    "available": false,
-    "description": "A tilting three-story facade with cracked render, antennas on the roof, and layers of street art over the old tiles."
+    "id": "abandonados003",
+    "address": "Rua Infantaria 16 - 48",
+    "year": 2026,
+    "square": false,
+    "available": true
+
   },
   {
-    "name": "Casa Cor-de-Rosa",
-    "id": "page4",
-    "image": "images/page4.webp",
-    "available": false,
-    "description": "A small pink house with a boarded window and checkerboard tiled base, tagged with graffiti along the front wall."
+    "id": "abandonados004",
+    "address": "Rua da Azucar 82",
+    "year": 2009,
+    "square": true,
+    "available": true
+
   },
   {
-    "name": "Antigo Cinema",
-    "id": "page5",
-    "image": "images/page5.webp",
-    "available": false,
-    "description": "A former cinema facade with bricked-up marquee and fluted pilasters, now covered in posters and street art."
+    "id": "abandonados005",
+    "address": "Rua Machadinho 11",
+    "year": 2019,
+    "square": true,
+    "available": true
+
   },
   {
-    "name": "Casa Redonda da Colina",
-    "id": "page6",
-    "image": "images/page6.webp",
-    "available": true,
-    "description": "A round stone cottage with a conical tiled roof and a weathered spiral staircase leading to the upper floor."
+    "id": "abandonados006",
+    "address": "Avenida Almirante Reis 117",
+    "year": 2025,
+    "square": false,
+    "available": true
+
   },
   {
-    "name": "Casas Geminadas",
-    "id": "page7",
-    "image": "images/page7.webp",
-    "available": true,
-    "description": "A pair of semi-detached houses with ornamental cornices and a shared green gate between them."
+    "id": "abandonados007",
+    "address": "Rua Dr. Álvaro de Castro 33",
+    "year": 2020,
+    "square": true,
+    "available": true
+
   },
   {
-    "name": "Predio Nurca",
-    "id": "page8",
-    "image": "images/page8.webp",
-    "available": false,
-    "description": "A sun-bleached apartment block with patchy render and chimney pots, decorated with playful street art tags."
+    "id": "abandonados008",
+    "address": "Avenida Alfonso III 40",
+    "year": 2024,
+    "square": true,
+    "available": true
+
   },
   {
-    "name": "Casa do Passaro",
-    "id": "page9",
-    "image": "images/page9.webp",
-    "available": false,
-    "description": "A narrow townhouse with a wrought-iron balcony and flaking pink paint, marked by a hand-drawn bird mural."
+    "id": "abandonados009",
+    "address": "Traversa santo Antonio 1",
+    "year": 2020,
+    "square": true,
+    "available": true
   },
   {
-    "name": "Casas Geminadas Cor-de-Rosa",
-    "id": "page10",
-    "image": "images/page10.webp",
-    "available": true,
-    "description": "Twin terraced houses in pink and ochre under a shared arched pediment, with recycling bins out front."
+    "id": "abandonados010",
+    "address": "Avenida Fontes Pereira de Melo 26",
+    "year": 2014,
+    "square": false,
+    "available": true
   },
   {
-    "name": "Casa da Fonte",
-    "id": "page11",
-    "image": "images/page11.webp",
-    "available": false,
-    "description": "A corner house with shuttered doors and a built-in stone drinking fountain set into its curved wall."
+    "id": "abandonados011",
+    "address": "Rua Carlos Alberto da Mota Pinto 17",
+    "year": 2026,
+    "square": false,
+    "available": true
   },
   {
-    "name": "Fabrica de Cerveja Portugalia",
-    "id": "page12",
-    "image": "images/page12.webp",
-    "available": false,
-    "description": "The 1913 facade of the old Portugalia beer factory, with arched windows and iron railings along the street."
+    "id": "abandonados012",
+    "address": "Praça Daniel Leandro da Silva",
+    "year": 2015,
+    "square": true,
+    "available": true
   },
   {
-    "name": "Predio Azulejado",
-    "id": "page13",
-    "image": "images/page13.webp",
-    "available": false,
-    "description": "A tiled apartment building with blue patterned facade and a bright green ground floor covered in graffiti."
+    "id": "abandonados013",
+    "address": "Rua Dom Antonio Luis de Sousa",
+    "year": 2024,
+    "square": false,
+    "available": true
   },
   {
-    "name": "Sobrado com Varanda",
-    "id": "page14",
-    "image": "images/page14.webp",
-    "available": true,
-    "description": "A tall townhouse with an azulejo-tiled facade, wrought-iron balcony, and a stained-glass front door."
+    "id": "abandonados014",
+    "address": "Rua Maria Pia 551",
+    "year": 2026,
+    "square": false,
+    "available": true
   },
   {
-    "name": "Predio Rosa da Encosta",
-    "id": "page15",
-    "image": "images/page15.webp",
-    "available": false,
-    "description": "A sloped pink facade with iron balconies and shuttered windows, tagged with colorful graffiti characters."
+    "id": "abandonados015",
+    "address": "Rua General Henrique Carvalho 21",
+    "year": 2025,
+    "square": true,
+    "available": true
+  },
+  {
+    "id": "abandonados016",
+    "address": "Rua Caetano Alberto 35",
+    "year": 2009,
+    "square": true,
+    "available": true
+  },
+  {
+    "id": "abandonados017",
+    "address": "Rua Bernardo Lima 45",
+    "year": 2019,
+    "square": false,
+    "available": true
+  },
+  {
+    "id": "abandonados018",
+    "address": "Rua Maria Pia 598",
+    "year": 2026,
+    "square": true,
+    "available": true
+  },
+  {
+    "id": "abandonados019",
+    "address": "Rua Campo de Ourique 182",
+    "year": 2026,
+    "square": false,
+    "available": true
+  },
+  {
+    "id": "abandonados020",
+    "address": "Estufa Dom Pedro V  - Tapada de Necessidades",
+    "year": 2026,
+    "square": true,
+    "available": true
+  },
+  {
+    "id": "abandonados021",
+    "address": "2 Rua Particular No 2",
+    "year": 2026,
+    "square": false,
+    "available": true
+  },
+  {
+    "id": "abandonados022",
+    "address": "Rua da Graça 4",
+    "year": 2026,
+    "square": true,
+    "available": true
+  },
+  {
+    "id": "abandonados023",
+    "address": "Rua Marques da Silva 73",
+    "year": 2020,
+    "square": false,
+    "available": true
+  },
+  {
+    "id": "abandonados024",
+    "address": "Calçada de Santo André 42",
+    "year": 2026,
+    "square": true,
+    "available": true
+  },
+  {
+    "id": "abandonados025",
+    "address": "Rua Vieria Portuense 6",
+    "year": 2024,
+    "square": true,
+    "available": true
+  },
+  {
+    "id": "abandonados026",
+    "address": "Campo Grande 270",
+    "year": 2024,
+    "square": true,
+    "available": true
+  },
+  {
+    "id": "abandonados027",
+    "address": "Rua Infantaria 75",
+    "year": 2024,
+    "square": true,
+    "available": true
+  },
+  {
+    "id": "abandonados028",
+    "address": "Rua da Graça 76",
+    "year": 2026,
+    "square": true,
+    "available": true
+  },
+  {
+    "id": "abandonados029",
+    "address": "Rua da Graça 76",
+    "year": 2026,
+    "square": true,
+    "available": true
+  },
+  {
+    "id": "abandonados030",
+    "address": "Rua Felipe da Mata 46",
+    "year": 2024,
+    "square": true,
+    "available": true
   }
 ]

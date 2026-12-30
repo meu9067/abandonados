@@ -4,7 +4,7 @@ import itemTemplateSource from './templates/item.hbs?raw';
 import emptyTemplateSource from './templates/empty.hbs?raw';
 import introductionTemplateSource from './templates/introduction.hbs?raw';
 import quoteTemplateSource from './templates/quote.hbs?raw';
-import quotes from './data/quotes.json';
+import quotes from '../data/quotes.json';
 import { initReadMore } from './read-more.js';
 import { initContactForm } from './contact-form.js';
 import { initScrollReveal } from './scroll-reveal.js';
@@ -109,7 +109,9 @@ export async function init(doc = document) {
     }
     contactForm.open({
       id: trigger.dataset.id,
-      name: trigger.dataset.name,
+      address: trigger.dataset.address,
+      year: trigger.dataset.year,
+      square: trigger.dataset.square === 'true',
       description: trigger.dataset.description,
       image: trigger.dataset.image,
     });

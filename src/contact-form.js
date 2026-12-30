@@ -1,9 +1,20 @@
 import Handlebars from 'handlebars';
 import contactFormTemplateSource from './templates/contact-form.hbs?raw';
+import formFieldPartialSource from './templates/partials/form-field.hbs?raw';
+import contactFormHiddenFieldsPartialSource from './templates/partials/contact-form-hidden-fields.hbs?raw';
+import itemPreviewPartialSource from './templates/partials/item-preview.hbs?raw';
+import purchaseTypeFieldPartialSource from './templates/partials/purchase-type-field.hbs?raw';
+
+Handlebars.registerPartial('form-field', formFieldPartialSource);
+Handlebars.registerPartial('contact-form-hidden-fields', contactFormHiddenFieldsPartialSource);
+Handlebars.registerPartial('item-preview', itemPreviewPartialSource);
+Handlebars.registerPartial('purchase-type-field', purchaseTypeFieldPartialSource);
 
 const contactFormTemplate = Handlebars.compile(contactFormTemplateSource);
 
 const DEFAULT_ENDPOINT = 'https://api.web3forms.com/submit';
+const DEFAULT_TITLE = 'Contacta-me';
+const ITEM_TITLE = 'Estou interessado neste artigo';
 
 /**
  * Builds the "report this item" modal, appends it to the document once, and
@@ -19,6 +30,11 @@ const DEFAULT_ENDPOINT = 'https://api.web3forms.com/submit';
  * generated at https://web3forms.com. Pass it in as `accessKey`, or set
  * `VITE_WEB3FORMS_ACCESS_KEY` in `.env`.
  *
+ * The modal's content (title, item preview, hidden fields) is entirely
+ * rendered by the Handlebars template: open() re-renders it with fresh
+ * context and swaps it into the overlay, rather than mutating text/attributes
+ * by hand.
+ *
  * @param {Document} [doc]
  * @param {{ fetchImpl?: typeof fetch, endpoint?: string, accessKey?: string }} [options]
  * @returns {{ open: (item: object) => void, close: () => void, overlay: HTMLElement }}
@@ -27,81 +43,28 @@ export function initContactForm(doc = document, { fetchImpl = fetch, endpoint, a
   const formEndpoint = endpoint ?? import.meta.env.VITE_CONTACT_FORM_ENDPOINT ?? DEFAULT_ENDPOINT;
   const formAccessKey = accessKey ?? import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ?? '';
 
-  const wrapper = doc.createElement('div');
-  wrapper.innerHTML = contactFormTemplate();
-  const overlay = wrapper.firstElementChild;
-  doc.body.appendChild(overlay);
-
-  const form = overlay.querySelector('[data-role="form"]');
-  const statusEl = overlay.querySelector('[data-role="status"]');
-  const titleEl = overlay.querySelector('[data-role="title"]');
-  const previewEl = overlay.querySelector('[data-role="preview"]');
-  const imageEl = overlay.querySelector('[data-role="image"]');
-  const nameEl = overlay.querySelector('[data-role="name"]');
-  const descriptionEl = overlay.querySelector('[data-role="description"]');
-  const idEl = overlay.querySelector('[data-role="id"]');
-  const fieldAccessKey = overlay.querySelector('[data-role="field-access-key"]');
-  const fieldId = overlay.querySelector('[data-role="field-id"]');
-  const fieldName = overlay.querySelector('[data-role="field-name"]');
-  const fieldDescription = overlay.querySelector('[data-role="field-description"]');
-  const fieldImage = overlay.querySelector('[data-role="field-image"]');
-  fieldAccessKey.value = formAccessKey;
-  fieldAccessKey.setAttribute('value', formAccessKey);
-
-  function resetStatus() {
-    statusEl.textContent = '';
-    statusEl.classList.remove('status--error');
+  function renderOverlay(context) {
+    const wrapper = doc.createElement('div');
+    wrapper.innerHTML = contactFormTemplate(context);
+    return wrapper.firstElementChild;
   }
 
-  function close() {
-    overlay.hidden = true;
-    resetStatus();
-    form.reset();
+  function contextFor(item) {
+    const hasItem = Boolean(item.id || item.address || item.description || item.image);
+    return {
+      title: hasItem ? ITEM_TITLE : DEFAULT_TITLE,
+      hasItem,
+      item,
+      accessKey: formAccessKey,
+    };
   }
 
-  function open(item = {}) {
-    const hasItem = Boolean(item.id || item.name || item.description || item.image);
-
-    titleEl.textContent = hasItem
-      ? 'Tenho informação sobre este espaço'
-      : 'Contacta-me';
-    previewEl.hidden = !hasItem;
-
-    nameEl.textContent = item.name || '';
-    descriptionEl.textContent = item.description || '';
-    idEl.textContent = item.id ? `#${item.id}` : '';
-
-    imageEl.hidden = !item.image;
-    imageEl.src = item.image || '';
-    imageEl.alt = item.name || '';
-
-    fieldId.value = item.id || '';
-    fieldName.value = item.name || '';
-    fieldDescription.value = item.description || '';
-    fieldImage.value = item.image || '';
-
-    resetStatus();
-    overlay.hidden = false;
-    form.querySelector('input[name="name"]')?.focus();
-  }
-
-  overlay.querySelector('[data-role="close"]').addEventListener('click', close);
-  overlay.querySelector('[data-role="cancel"]').addEventListener('click', close);
-
-  overlay.addEventListener('click', (event) => {
-    if (event.target === overlay) {
-      close();
-    }
-  });
-
-  doc.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !overlay.hidden) {
-      close();
-    }
-  });
-
-  form.addEventListener('submit', async (event) => {
+  async function handleSubmit(event) {
     event.preventDefault();
+    const form = event.target;
+
+    const statusEl = overlay.querySelector('[data-role="status"]');
+    const fieldAccessKey = overlay.querySelector('[data-role="field-access-key"]');
     statusEl.classList.remove('status--error');
 
     if (!fieldAccessKey.value) {
@@ -135,6 +98,71 @@ export function initContactForm(doc = document, { fetchImpl = fetch, endpoint, a
     } catch (err) {
       statusEl.textContent = `Não foi possível enviar: ${err.message}`;
       statusEl.classList.add('status--error');
+    }
+  }
+
+  function bindForm() {
+    overlay.querySelector('[data-role="form"]')?.addEventListener('submit', handleSubmit);
+  }
+
+  const overlay = renderOverlay(contextFor({}));
+  doc.body.appendChild(overlay);
+  bindForm();
+
+  function resetStatus() {
+    const statusEl = overlay.querySelector('[data-role="status"]');
+    statusEl.textContent = '';
+    statusEl.classList.remove('status--error');
+  }
+
+  function lockBodyScroll() {
+    const scrollY = doc.defaultView?.scrollY ?? 0;
+    doc.body.style.setProperty('--scroll-y', `${scrollY}px`);
+    doc.body.classList.add('body--modal-open');
+  }
+
+  function unlockBodyScroll() {
+    const scrollY = doc.body.style.getPropertyValue('--scroll-y');
+    doc.body.classList.remove('body--modal-open');
+    doc.body.style.removeProperty('--scroll-y');
+
+    const offset = scrollY ? parseFloat(scrollY) : 0;
+    if (offset) {
+      try {
+        doc.defaultView?.scrollTo(0, -offset);
+      } catch {
+        // scrollTo isn't implemented in some test environments (e.g. jsdom); safe to ignore.
+      }
+    }
+  }
+
+  function close() {
+    overlay.hidden = true;
+    resetStatus();
+    overlay.querySelector('[data-role="form"]')?.reset();
+    unlockBodyScroll();
+  }
+
+  function open(item = {}) {
+    const rendered = renderOverlay(contextFor(item));
+    overlay.replaceChildren(...rendered.childNodes);
+    bindForm();
+
+    resetStatus();
+    overlay.hidden = false;
+    overlay.querySelector('input[name="name"]')?.focus();
+    lockBodyScroll();
+  }
+
+  overlay.addEventListener('click', (event) => {
+    if (event.target === overlay || event.target.closest('[data-role="close"], [data-role="cancel"]')) {
+      close();
+    }
+  });
+
+  doc.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !overlay.hidden) {
+      close();
     }
   });
 

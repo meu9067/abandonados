@@ -149,7 +149,7 @@ describe('init', () => {
   test('clicking an item\'s "I\'m interested" button opens the contact form pre-filled', async () => {
     global.fetch = mockFetchOk([
       {
-        name: 'Casa Abandonada',
+        address: 'Casa Abandonada',
         id: '1',
         image: 'images/page1.webp',
         available: true,
@@ -163,7 +163,7 @@ describe('init', () => {
 
     const overlay = document.querySelector('.modal-overlay');
     expect(overlay.hidden).toBe(false);
-    expect(overlay.querySelector('[data-role="name"]').textContent).toBe('Casa Abandonada');
+    expect(overlay.querySelector('[data-role="name"]').textContent).toContain('Casa Abandonada');
     expect(overlay.querySelector('[data-role="description"]').textContent).toBe(
       'A derelict townhouse.'
     );
@@ -173,7 +173,7 @@ describe('init', () => {
   test('does not open the contact form for a disabled (unavailable) item', async () => {
     global.fetch = mockFetchOk([
       {
-        name: 'Casa Indisponivel',
+        address: 'Casa Indisponivel',
         id: '2',
         available: false,
         description: 'Not available.',

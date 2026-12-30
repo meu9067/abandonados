@@ -1,18 +1,26 @@
-{{#if image}}
-  <img class="item-list__image" src="{{image}}" alt="{{name}}" loading="lazy" decoding="async"/>
+{{#if id}}
+    <div class="item-list__image">
+        <img src="/images/{{id}}.webp" alt="{{address}}" loading="lazy" decoding="async"/>
+    </div>
 {{/if}}
 <div class="item-list__details">
-  <div class="item-list__header">
-    <span class="item-list__name">{{name}}</span>
-    <span class="item-list__status item-list__status--{{#if available}}available{{else}}unavailable{{/if}}">
-      {{#if available}}Available{{else}}Unavailable{{/if}}
-    </span>
-  </div>
-  {{#if description}}
-    <p class="item-list__description">{{description}}</p>
-  {{/if}}
-        <button type="button" {{#if available}}{{else}}disabled{{/if}} class="btn item-list__contact"
-          data-id="{{id}}" data-name="{{name}}" data-description="{{description}}" data-image="{{image}}">
-          I'm interested
-        </button>
+    <div class="item-list__header">
+        <span class="item-list__name">{{address}} <br/> Circa {{year}}</span>
+        <span class="item-list__status item-list__status--{{#if available}}available{{else}}unavailable{{/if}}">
+            {{#if available}}Available{{else}}Unavailable{{/if}}
+        </span>
+    </div>
+    {{#if description}}
+        <p class="item-list__description">{{description}}</p>
+    {{/if}}
+    <div class="item-list__details-footer">
+    <p class="item-list__description">Aquarela e caneta de tinta <br/>
+        {{#if square}} 21.59 × 21.59 cm {{else}} 21.59 × 27.94 cm {{/if}}</p>
+    <button type="button" {{#if available}}{{else}}disabled{{/if}} class="btn item-list__contact"
+            data-id="{{id}}" data-address="{{address}}" data-year="{{year}}" data-square="{{square}}"
+            data-description="{{description}}"
+            data-image="/images/{{id}}.webp">
+        Comprar
+    </button>
+    </div>
 </div>
